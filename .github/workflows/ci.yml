@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify package compilation
+        run: |
+          python -c "import pathlib, py_compile; files = sorted(list(pathlib.Path('algo_complexity_guard').glob('*.py')) + list(pathlib.Path('tests').glob('*.py'))); [py_compile.compile(str(f), doraise=True) for f in files]; print(f'Compiled {len(files)} Python files cleanly.')"
+
+      - name: Run unit tests (-W error)
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: python -W error -m unittest discover -s tests -v
+
+      - name: Dogfood scan repository (must exit 0)
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: python -m algo_complexity_guard scan .
+
+      - name: CLI rules and benchmark smoke check
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          python -m algo_complexity_guard rules --json | python -c "import sys, json; d=json.load(sys.stdin); assert len(d['rules']) == 7"
+          python -m algo_complexity_guard bench --suite ALG-004 --repeats 2
+
+      - name: Self-scan repository for secrets or local paths
+        env:
+          PYTHONIOENCODING: utf-8
+          PYTHONUTF8: "1"
+        run: |
+          python -c "import pathlib, re, sys; pats=[re.compile(r'(?<![A-Za-z0-9_])(?:gh[pousr]_[A-Za-z0-9]{20,}|xai-[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{20,})'), re.compile(r'(?<![A-Za-z0-9_])[A-Za-z]:[\\\\/]+Users[\\\\/]+', re.I), re.compile(r'(?<![A-Za-z0-9._:/-])/(?:home/[A-Za-z0-9._-]+|work'+'space)/')]; files=[p for p in sorted(pathlib.Path('.').rglob('*')) if p.is_file() and '.git' not in p.parts and '__pycache__' not in p.parts and p.suffix in {'.py','.md','.json','.yml','.toml','.svg','.txt'}]; hits=[(str(p), pat.pattern) for p in files for t in [p.read_text(encoding='utf-8')] for pat in pats if pat.search(t)]; print('Hits:', hits) if hits else print(f'Clean across {len(files)} files.'); sys.exit(1 if hits else 0)"

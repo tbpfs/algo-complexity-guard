@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "algo-complexity-guard"
+version = "0.1.0"
+description = "Zero-dependency Python AST algorithmic complexity linter (ALG-001..ALG-007), empirical Big-O benchmarker & Stdio MCP server for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "Purple Maple (tbpfs)" }
+]
+keywords = ["algorithms", "big-o", "python", "ast", "linter", "mcp", "ai-agents", "performance"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://ai-purplemaple.com/learn/en/guides/ai-coding-algorithm-traps.html"
+Repository = "https://github.com/tbpfs/algo-complexity-guard"
+Documentation = "https://ai-purplemaple.com/learn/en/"
+
+[project.scripts]
+algo-complexity-guard = "algo_complexity_guard.cli:main"
+algo-complexity-guard-mcp = "algo_complexity_guard.mcp_server:main"
+
+[tool.setuptools.packages.find]
+include = ["algo_complexity_guard*"]
