@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "algo-complexity-guard": {
+      "command": "python",
+      "args": [
+        "-m",
+        "algo_complexity_guard.mcp_server"
+      ],
+      "env": {
+        "ALGO_GUARD_ALLOWED_ROOT": "."
+      }
+    }
+  }
+}
