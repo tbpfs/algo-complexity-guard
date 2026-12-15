@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>algo-complexity-guard — Python 複雜度 AST 檢查器</title>
+<meta name="description" content="零依賴 Python AST 演算法複雜度檢查器（ALG-001..ALG-007）、實測 Big-O 縮放基準與 5 項 Stdio MCP 工具，協助 AI 代理攔截隱藏效能瓶頸。">
+<link rel="canonical" href="https://tbpfs.github.io/algo-complexity-guard/zh-hant.html">
+<link rel="alternate" hreflang="en" href="https://tbpfs.github.io/algo-complexity-guard/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tbpfs.github.io/algo-complexity-guard/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://tbpfs.github.io/algo-complexity-guard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="algo-complexity-guard — Python 複雜度 AST 檢查器">
+<meta property="og:description" content="靜態 AST 掃描揪出 Python O(n²) 與 O(2ⁿ) 寫法，並以 T(2n)/T(n) 實測高達 1,325 倍加速。">
+<meta property="og:url" content="https://tbpfs.github.io/algo-complexity-guard/zh-hant.html">
+<meta property="og:image" content="https://tbpfs.github.io/algo-complexity-guard/images/og-card.jpg">
+<meta property="og:image:alt" content="動漫角色白瀬アイリ擁有觀看者左側緋紅與右側蒼藍異色瞳，手持銅色游標卡尺站在對照陡峭紅線與平滑藍線的白板旁">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tbpfs1">
+<meta name="twitter:creator" content="@tbpfs1">
+<meta name="twitter:title" content="algo-complexity-guard — Python 複雜度 AST 檢查器">
+<meta name="twitter:description" content="零依賴 Python AST 演算法複雜度檢查器、實測 Big-O 縮放曲線與 5 項 Stdio MCP 工具。">
+<meta name="twitter:image" content="https://tbpfs.github.io/algo-complexity-guard/images/og-card.jpg">
+<meta name="twitter:image:alt" content="動漫角色白瀬アイリ擁有觀看者左側緋紅與右側蒼藍異色瞳，手持銅色游標卡尺站在對照陡峭紅線與平滑藍線的白板旁">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "algo-complexity-guard",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://tbpfs.github.io/algo-complexity-guard/zh-hant.html",
+  "codeRepository": "https://github.com/tbpfs/algo-complexity-guard",
+  "description": "零依賴 Python AST 演算法複雜度檢查器（ALG-001..ALG-007）、實測 Big-O 縮放基準與 5 項安全 Stdio MCP 工具。",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ai-purplemaple.com/#creator",
+    "name": "紫楓 (Purple Maple)",
+    "url": "https://ai-purplemaple.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#install">跳至安裝步驟</a>
+<header>
+  <a class="brand" href="zh-hant.html"><span class="mark" aria-hidden="true">O(n)</span> algo-complexity-guard</a>
+  <nav aria-label="主導覽列">
+    <a href="#install">安裝</a>
+    <a href="#benchmarks">實測基準</a>
+    <a href="#rules">檢查規則</a>
+    <a href="./" lang="en">English</a>
+    <a href="https://github.com/tbpfs/algo-complexity-guard">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h1>在資料量暴增前攔下隱藏 O(n²) 陷阱。</h1>
+      <p>純 Python 標準庫零依賴：透過 AST 靜態掃描揪出 AI 愛寫的低效寫法，並以 <code>T(2n)/T(n)</code> 實測縮放曲線驗證加速效果。</p>
+      <div class="actions">
+        <a class="primary" href="#install">安裝檢查器</a>
+        <a href="#benchmarks">看實測倍數</a>
+      </div>
+    </div>
+    <img class="project-art" src="images/hero.webp" width="1536" height="1024" fetchpriority="high" alt="動漫看板娘白瀬アイリ擁有觀看者左側緋紅與右側蒼藍異色瞳，手持銅色游標卡尺與碼錶站在曲線白板旁">
+  </div>
+
+  <div class="guide-layout">
+    <aside>
+      <nav aria-label="本頁目錄">
+        <a href="#install">60 秒安裝</a>
+        <a href="#benchmarks">Python 3.10 實測</a>
+        <a href="#rules">7 條規則速查</a>
+        <a href="#architecture">系統架構圖</a>
+        <a href="#mcp">5 項安全 MCP 工具</a>
+      </nav>
+    </aside>
+
+    <div class="guide">
+      <section id="install">
+        <h2>60 秒安裝與執行</h2>
+        <p class="meta"><a href="https://github.com/tbpfs/algo-complexity-guard/releases/tag/v0.1.0">v0.1.0 發行版說明</a> · 僅需 Python 3.10+，完全免安裝第三方套件。</p>
+        <div class="command"><pre><code>git clone https://github.com/tbpfs/algo-complexity-guard.git
+cd algo-complexity-guard
+pip install -e . --no-deps --no-build-isolation</code></pre></div>
+        <div class="tabs" data-tab-group data-default-tab="tab-scan" hidden>
+          <button type="button" data-tab="tab-scan" aria-pressed="true">AST 掃描與標準輸入</button>
+          <button type="button" data-tab="tab-bench" aria-pressed="false">基準測試與曲線擬合</button>
+          <button type="button" data-tab="tab-mcpcfg" aria-pressed="false">MCP 設定</button>
+        </div>
+        <div id="tab-scan">
+          <div class="command"><pre><code>algo-complexity-guard scan src/</code></pre></div>
+          <div class="command"><pre><code>cat snippet.py | algo-complexity-guard scan --stdin --json --locale zh-TW</code></pre></div>
+        </div>
+        <div id="tab-bench">
+          <div class="command"><pre><code>algo-complexity-guard bench --suite all --repeats 5</code></pre></div>
+          <div class="command"><pre><code>algo-complexity-guard fit --samples 1000:0.42,2000:1.68,4000:6.71</code></pre></div>
+        </div>
+        <div id="tab-mcpcfg">
+          <div class="command"><pre><code>{
+  "mcpServers": {
+    "algo-complexity-guard": {
+      "command": "python",
+      "args": ["-m", "algo_complexity_guard.mcp_server"],
+      "env": { "ALGO_GUARD_ALLOWED_ROOT": "." }
+    }
+  }
+}</code></pre></div>
+        </div>
+      </section>
+
+      <section id="benchmarks">
+        <h2>內建實測加速數據（Python 3.10，<code>repeats=5</code>）</h2>
+        <div class="callout">
+          <strong>互動視覺化與演算法證明：</strong>歡迎搭配 <a href="https://ai-purplemaple.com/learn/guides/ai-coding-algorithm-traps.html">紫楓出版社《AI 寫程式常犯的演算法陷阱》</a> 查看動畫推演與 5 道除錯實戰題。
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>規則</th>
+                <th>比較寫法</th>
+                <th class="num">測試上限 n</th>
+                <th>樸素寫法實測</th>
+                <th>優化寫法實測</th>
+                <th class="num">實測加速</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ALG-001</code></td><td><code>list.insert(0)</code> vs <code>deque.appendleft</code></td><td class="num">4,000</td><td class="num">2.21 ms (O(n²))</td><td class="num">0.13 ms (O(n))</td><td class="num"><strong>17.5x</strong></td></tr>
+              <tr><td><code>ALG-002</code></td><td><code>list.pop(0)</code> vs <code>deque.popleft()</code></td><td class="num">8,000</td><td class="num">3.71 ms (O(n²))</td><td class="num">0.30 ms (O(n))</td><td class="num"><strong>12.3x</strong></td></tr>
+              <tr><td><code>ALG-003</code></td><td>迴圈內 <code>sorted()</code> vs 外提快取</td><td class="num">600</td><td class="num">2.21 ms (O(n²))</td><td class="num">0.035 ms (O(n))</td><td class="num"><strong>63.4x</strong></td></tr>
+              <tr><td><code>ALG-004</code></td><td>迴圈內 <code>x in list</code> vs <code>set</code></td><td class="num">2,000</td><td class="num">13.31 ms (O(n²))</td><td class="num">0.089 ms (O(n))</td><td class="num"><strong>149.1x</strong></td></tr>
+              <tr><td><code>ALG-005</code></td><td>無記憶圖形遞迴 vs <code>visited</code> BFS</td><td class="num">22</td><td class="num">5.43 ms (O(2ⁿ))</td><td class="num">0.004 ms (O(n))</td><td class="num"><strong>1325.2x</strong></td></tr>
+              <tr><td><code>ALG-006</code></td><td>無快取 <code>fib</code> vs <code>@cache</code></td><td class="num">24</td><td class="num">9.86 ms (O(2ⁿ))</td><td class="num">0.008 ms (O(n))</td><td class="num"><strong>1217.3x</strong></td></tr>
+              <tr><td><code>ALG-007</code></td><td>全陣列 <code>sorted()[:5]</code> vs <code>heapq.nlargest</code></td><td class="num">80,000</td><td class="num">4.66 ms (O(n log n))</td><td class="num">1.34 ms (O(n log k))</td><td class="num"><strong>3.5x</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>AST 規則速查（<code>ALG-001</code> .. <code>ALG-007</code>）</h2>
+        <p class="meta">機器可讀規格：<a href="https://github.com/tbpfs/algo-complexity-guard/blob/main/specs/rules.json"><code>specs/rules.json</code></a> · 單行忽略註解：<code># algo-guard: ignore ALG-004</code></p>
+        <ul>
+          <li><strong><code>ALG-001</code> 迴圈頭部插入或串列重組</strong> — 將 <code>list.insert(0, x)</code> 或 <code>xs = xs + [x]</code> 改為 <code>deque.appendleft()</code> 或原地 <code>+=</code>。（<a href="https://ai-purplemaple.com/learn/ch01.html">Ch.01 陣列與串列</a>）</li>
+          <li><strong><code>ALG-002</code> 迴圈內使用 <code>list.pop(0)</code> 當佇列</strong> — 改用 <code>collections.deque.popleft()</code> 確保 <code>O(1)</code> 出列。（<a href="https://ai-purplemaple.com/learn/ch02.html">Ch.02 堆疊與佇列</a>）</li>
+          <li><strong><code>ALG-003</code> 迴圈內重複排序或編譯正則</strong> — 將不依賴迴圈變數的 <code>sorted()</code>／<code>re.compile()</code> 移出迴圈。（<a href="https://ai-purplemaple.com/learn/ch03.html">Ch.03 搜尋與排序</a>）</li>
+          <li><strong><code>ALG-004</code> 迴圈內線性搜尋成員</strong> — 將 <code>list</code>／<code>tuple</code> 預先轉成 <code>set</code> 或 <code>dict</code>。（<a href="https://ai-purplemaple.com/learn/ch04.html">Ch.04 雜湊表與搜尋樹</a>）</li>
+          <li><strong><code>ALG-005</code> 未紀錄已拜訪節點之圖形遞迴</strong> — 補上 <code>visited</code> 集合或改用迭代 BFS。（<a href="https://ai-purplemaple.com/learn/ch05.html">Ch.05 圖形遍歷與物件導向</a>）</li>
+          <li><strong><code>ALG-006</code> 無快取重疊多分支遞迴</strong> — 補上 <code>@functools.cache</code> 或改寫為由底向上動態規劃。（<a href="https://ai-purplemaple.com/learn/ch06.html">Ch.06 動態規劃</a>）</li>
+          <li><strong><code>ALG-007</code> 僅取前 K 筆卻全陣列排序</strong> — 改用 <code>heapq.nsmallest</code> / <code>heapq.nlargest</code>。（<a href="https://ai-purplemaple.com/learn/ch07.html">Ch.07 堆積與 Top-K</a>）</li>
+        </ul>
+      </section>
+
+      <section id="architecture">
+        <h2>靜態 AST 與實測驗證管線</h2>
+        <figure>
+          <img class="fixture" src="images/architecture.svg" width="960" height="440" loading="lazy" decoding="async" alt="Python AST 靜態分析、實測 Big-O 基準器與紫楓出版社互動教學章節串接架構圖">
+          <figcaption>將確定性 AST 規則檢查與實測時間縮放曲線直接串接互動教材章節。</figcaption>
+        </figure>
+      </section>
+
+      <section id="mcp">
+        <h2>5 項安全 Stdio MCP 工具（絕不執行未知程式碼）</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>MCP 工具</th>
+                <th>用途</th>
+                <th>安全邊界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>algo_scan_code</code></td><td>靜態 AST 掃描 Python 片段</td><td>上限 512 KiB，不執行程式碼</td></tr>
+              <tr><td><code>algo_scan_path</code></td><td>靜態掃描倉庫檔案或目錄</td><td>嚴格限制於 <code>ALGO_GUARD_ALLOWED_ROOT</code>，封鎖符號連結</td></tr>
+              <tr><td><code>algo_list_rules</code></td><td>回傳 <code>ALG-001</code>..<code>ALG-007</code> 規格與教材連結</td><td>唯讀</td></tr>
+              <tr><td><code>algo_benchmark_builtin</code></td><td>執行內建樸素 vs 優化對照實測</td><td>重複次數限制 <code>1..20</code></td></tr>
+              <tr><td><code>algo_fit_curve</code></td><td>跨語言 <code>T(2n)/T(n)</code> 複雜度曲線擬合</td><td>純數學計算</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>algo-complexity-guard</strong>
+  <span>由 <a href="https://ai-purplemaple.com/learn/">紫楓出版社</a> 維護之獨立開源 MIT 專案 · <a href="https://ai-purplemaple.com/">紫楓（Purple Maple）</a>。</span>
+  <a href="https://github.com/tbpfs/algo-complexity-guard/releases">版本下載</a>
+  <a href="https://github.com/tbpfs/algo-complexity-guard/issues">回報問題</a>
+  <a href="https://ai-purplemaple.com/learn/guides/ai-coding-algorithm-traps.html">演算法陷阱專欄</a>
+</footer>
+<script defer src="site.js?v=1"></script>
+</body>
+</html>

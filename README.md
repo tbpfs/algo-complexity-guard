@@ -1,6 +1,10 @@
 # `algo-complexity-guard`
 
+**English** · [Docs Site](https://tbpfs.github.io/algo-complexity-guard/) · [繁體中文說明頁](https://tbpfs.github.io/algo-complexity-guard/zh-hant.html)
+
 **Zero-dependency Python AST algorithmic complexity linter (`ALG-001`..`ALG-007`), empirical Big-O scaling benchmarker, and 5-tool Stdio MCP server for AI coding agents.**
+
+![algo-complexity-guard editorial studio hero](docs/images/hero.webp)
 
 AI coding assistants know textbook algorithms, yet often optimize for "pass small unit tests quickly"—leaving hidden `O(n²)` or `O(2ⁿ)` bottlenecks (`list.pop(0)`, quadratic `in` lookups in loops, repeated `sorted()`/`re.compile()`, uncached overlapping recursion) that only blow up at production scale. `algo-complexity-guard` catches these traps statically via Python AST and verifies speedups empirically with `T(2n)/T(n)` scaling curves.
 

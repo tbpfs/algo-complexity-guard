@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-labelledby="title desc">
+  <title id="title">algo-complexity-guard Architecture</title>
+  <desc id="desc">Static Python AST complexity scanner (ALG-001..ALG-007), empirical Big-O benchmarker, and 30/70 canonical SEO bridge to ai-purplemaple.com/learn/.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="440" rx="16" fill="url(#bg)"/>
+  <text x="40" y="42" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700">algo-complexity-guard — Scale-Aware Complexity Audit &amp; Big-O Proof</text>
+  <text x="40" y="62" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="12">Python 3.10+ Stdlib Only  |  AST Static Scan + Empirical Curve Fit  |  5 Safe MCP Tools</text>
+
+  <!-- Step 1: Coding Agent -->
+  <rect x="40" y="100" width="205" height="230" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="142" y="130" text-anchor="middle" fill="#38bdf8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">AI Coding Agent</text>
+  <rect x="56" y="148" width="173" height="36" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="142" y="171" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">Grok Build / Codex</text>
+  <rect x="56" y="194" width="173" height="36" rx="7" fill="#1e293b" stroke="#334155"/>
+  <text x="142" y="217" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="12">Claude Code / Antigravity</text>
+  <rect x="56" y="242" width="173" height="58" rx="7" fill="#13253a" stroke="#0284c7"/>
+  <text x="142" y="266" text-anchor="middle" fill="#bae6fd" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600">Scale-Aware Gate</text>
+  <text x="142" y="285" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">n &lt;= 50 keep clear; hot path fix</text>
+
+  <line x1="245" y1="215" x2="294" y2="215" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrBlue)"/>
+
+  <!-- Step 2: Dual Verification Core -->
+  <rect x="300" y="100" width="250" height="230" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
+  <text x="425" y="130" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700">Verification Engine</text>
+  <rect x="318" y="148" width="214" height="72" rx="8" fill="#132a24" stroke="#065f46"/>
+  <text x="425" y="170" text-anchor="middle" fill="#a7f3d0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">Static AST Scanner (Zero Exec)</text>
+  <text x="425" y="188" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="10.5">ALG-001..ALG-007 + Scope Types</text>
+  <text x="425" y="206" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Comprehensions + # algo-guard: ignore</text>
+
+  <rect x="318" y="232" width="214" height="78" rx="8" fill="#1e1b4b" stroke="#4338ca"/>
+  <text x="425" y="254" text-anchor="middle" fill="#c7d2fe" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="600">Empirical Big-O Benchmarker</text>
+  <text x="425" y="272" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, Consolas, monospace" font-size="10.5">OLS log-log alpha + semi-log O(2^n)</text>
+  <text x="425" y="290" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Doubling ratio T(2n)/T(n) + warmup</text>
+
+  <line x1="550" y1="184" x2="602" y2="184" stroke="#34d399" stroke-width="2" marker-end="url(#arrEmerald)"/>
+  <line x1="550" y1="272" x2="602" y2="272" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrAmber)"/>
+
+  <!-- Step 3: Actionable Output & Canonical Docs -->
+  <rect x="608" y="100" width="312" height="106" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+  <text x="764" y="128" text-anchor="middle" fill="#34d399" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Refactored Code + Measured Speedup</text>
+  <text x="764" y="152" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="11.5">pop(0) -&gt; deque.popleft() | list in -&gt; set</text>
+  <text x="764" y="172" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11">sorted()[:k] -&gt; heapq | fib -&gt; @cache</text>
+  <text x="764" y="192" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, Consolas, monospace" font-size="11">CI Exit 0/1/2 + MCP Structured Result</text>
+
+  <rect x="608" y="224" width="312" height="106" rx="12" fill="#1c1917" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="764" y="252" text-anchor="middle" fill="#fbbf24" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">Canonical Visual Deep Dives</text>
+  <text x="764" y="274" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, Consolas, monospace" font-size="11.5">ai-purplemaple.com/learn/en/</text>
+  <text x="764" y="294" text-anchor="middle" fill="#e7e5e4" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">Ch.01-Ch.07 Interactive Algo Labs</text>
+  <text x="764" y="313" text-anchor="middle" fill="#a8a29e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11">AI Coding Algorithm Traps Guide (EN / ZH)</text>
+
+  <!-- Footer -->
+  <rect x="40" y="358" width="880" height="46" rx="8" fill="#0f172a" stroke="#1e293b"/>
+  <text x="480" y="386" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, Consolas, monospace" font-size="11.5">Sandbox Guarantees: MCP tools run zero untrusted user code | algo_scan_path locked to allowed_root | repeats clamped 1..20</text>
+</svg>
