@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>algo-complexity-guard — Python AST Big-O Linter</title>
+<meta name="description" content="Zero-dependency Python AST complexity linter (ALG-001..ALG-007), empirical Big-O benchmarker, and 5-tool Stdio MCP server for AI coding agents.">
+<link rel="canonical" href="https://tbpfs.github.io/algo-complexity-guard/">
+<link rel="alternate" hreflang="en" href="https://tbpfs.github.io/algo-complexity-guard/">
+<link rel="alternate" hreflang="zh-Hant" href="https://tbpfs.github.io/algo-complexity-guard/zh-hant.html">
+<link rel="alternate" hreflang="x-default" href="https://tbpfs.github.io/algo-complexity-guard/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="algo-complexity-guard — Python AST Big-O Linter">
+<meta property="og:description" content="Catch hidden O(n²) and O(2ⁿ) Python bottlenecks statically with AST rules and verify speedups empirically up to 1,325x.">
+<meta property="og:url" content="https://tbpfs.github.io/algo-complexity-guard/">
+<meta property="og:image" content="https://tbpfs.github.io/algo-complexity-guard/images/og-card.jpg">
+<meta property="og:image:alt" content="Anime mascot Aily (red left eye and blue right eye) holding a brass caliper beside a board showing red vs smooth blue scaling curves">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@tbpfs1">
+<meta name="twitter:creator" content="@tbpfs1">
+<meta name="twitter:title" content="algo-complexity-guard — Python AST Big-O Linter">
+<meta name="twitter:description" content="Zero-dependency Python AST complexity linter (ALG-001..ALG-007), Big-O benchmarker, and 5-tool Stdio MCP server.">
+<meta name="twitter:image" content="https://tbpfs.github.io/algo-complexity-guard/images/og-card.jpg">
+<meta name="twitter:image:alt" content="Anime mascot Aily (red left eye and blue right eye) holding a brass caliper beside a board showing red vs smooth blue scaling curves">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "algo-complexity-guard",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareVersion": "0.1.0",
+  "license": "https://opensource.org/licenses/MIT",
+  "url": "https://tbpfs.github.io/algo-complexity-guard/",
+  "codeRepository": "https://github.com/tbpfs/algo-complexity-guard",
+  "description": "Zero-dependency Python AST algorithmic complexity linter (ALG-001..ALG-007), empirical Big-O scaling benchmarker, and 5-tool Stdio MCP server.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://ai-purplemaple.com/#creator",
+    "name": "Purple Maple",
+    "url": "https://ai-purplemaple.com/"
+  }
+}
+</script>
+<link rel="stylesheet" href="site.css?v=1">
+</head>
+<body>
+<a class="skip" href="#install">Skip to installation</a>
+<header>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">O(n)</span> algo-complexity-guard</a>
+  <nav aria-label="Main navigation">
+    <a href="#install">Install</a>
+    <a href="#benchmarks">Benchmarks</a>
+    <a href="#rules">Rules</a>
+    <a href="zh-hant.html" lang="zh-Hant">繁體中文</a>
+    <a href="https://github.com/tbpfs/algo-complexity-guard">GitHub</a>
+  </nav>
+</header>
+<main>
+  <div class="hero">
+    <div class="intro">
+      <h1>Catch O(n²) traps before production scale.</h1>
+      <p>Zero-dependency Python AST complexity linter, empirical <code>T(2n)/T(n)</code> Big-O curve fitter, and 5 safe Stdio MCP tools for AI coding agents.</p>
+      <div class="actions">
+        <a class="primary" href="#install">Install linter</a>
+        <a href="#benchmarks">View benchmarks</a>
+      </div>
+    </div>
+    <img class="project-art" src="images/hero.webp" width="1536" height="1024" fetchpriority="high" alt="Anime mascot Aily with red left eye and blue right eye holding a brass caliper and stopwatch beside a growth-curve whiteboard">
+  </div>
+
+  <div class="guide-layout">
+    <aside>
+      <nav aria-label="On this page">
+        <a href="#install">60-Second Install</a>
+        <a href="#benchmarks">Measured Benchmarks</a>
+        <a href="#rules">Rules ALG-001..007</a>
+        <a href="#architecture">System Architecture</a>
+        <a href="#mcp">5 Safe MCP Tools</a>
+      </nav>
+    </aside>
+
+    <div class="guide">
+      <section id="install">
+        <h2>60-second quickstart</h2>
+        <p class="meta"><a href="https://github.com/tbpfs/algo-complexity-guard/releases/tag/v0.1.0">v0.1.0 release notes</a> · Requires Python 3.10+ with zero third-party packages.</p>
+        <div class="command"><pre><code>git clone https://github.com/tbpfs/algo-complexity-guard.git
+cd algo-complexity-guard
+pip install -e . --no-deps --no-build-isolation</code></pre></div>
+        <div class="tabs" data-tab-group data-default-tab="tab-scan" hidden>
+          <button type="button" data-tab="tab-scan" aria-pressed="true">AST Scan &amp; Stdin</button>
+          <button type="button" data-tab="tab-bench" aria-pressed="false">Bench &amp; Curve Fit</button>
+          <button type="button" data-tab="tab-mcpcfg" aria-pressed="false">MCP Config</button>
+        </div>
+        <div id="tab-scan">
+          <div class="command"><pre><code>algo-complexity-guard scan src/</code></pre></div>
+          <div class="command"><pre><code>cat snippet.py | algo-complexity-guard scan --stdin --json --locale en</code></pre></div>
+        </div>
+        <div id="tab-bench">
+          <div class="command"><pre><code>algo-complexity-guard bench --suite all --repeats 5</code></pre></div>
+          <div class="command"><pre><code>algo-complexity-guard fit --samples 1000:0.42,2000:1.68,4000:6.71</code></pre></div>
+        </div>
+        <div id="tab-mcpcfg">
+          <div class="command"><pre><code>{
+  "mcpServers": {
+    "algo-complexity-guard": {
+      "command": "python",
+      "args": ["-m", "algo_complexity_guard.mcp_server"],
+      "env": { "ALGO_GUARD_ALLOWED_ROOT": "." }
+    }
+  }
+}</code></pre></div>
+        </div>
+      </section>
+
+      <section id="benchmarks">
+        <h2>Measured built-in benchmarks (Python 3.10, <code>repeats=5</code>)</h2>
+        <div class="callout">
+          <strong>Interactive Visualizers &amp; Proofs:</strong> Explore live complexity animations and 5 Spot-the-Bug AI PR drills at <a href="https://ai-purplemaple.com/learn/en/guides/ai-coding-algorithm-traps.html">Purple Maple Press — AI Coding Algorithm Traps</a>.
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule</th>
+                <th>Pattern</th>
+                <th class="num">Max n</th>
+                <th>Naive</th>
+                <th>Optimized</th>
+                <th class="num">Speedup</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>ALG-001</code></td><td><code>list.insert(0)</code> vs <code>deque.appendleft</code></td><td class="num">4,000</td><td class="num">2.21 ms (O(n²))</td><td class="num">0.13 ms (O(n))</td><td class="num"><strong>17.5x</strong></td></tr>
+              <tr><td><code>ALG-002</code></td><td><code>list.pop(0)</code> vs <code>deque.popleft()</code></td><td class="num">8,000</td><td class="num">3.71 ms (O(n²))</td><td class="num">0.30 ms (O(n))</td><td class="num"><strong>12.3x</strong></td></tr>
+              <tr><td><code>ALG-003</code></td><td>In-loop <code>sorted()</code> vs hoisted</td><td class="num">600</td><td class="num">2.21 ms (O(n²))</td><td class="num">0.035 ms (O(n))</td><td class="num"><strong>63.4x</strong></td></tr>
+              <tr><td><code>ALG-004</code></td><td><code>x in list</code> in loop vs <code>set</code></td><td class="num">2,000</td><td class="num">13.31 ms (O(n²))</td><td class="num">0.089 ms (O(n))</td><td class="num"><strong>149.1x</strong></td></tr>
+              <tr><td><code>ALG-005</code></td><td>Unguarded DAG DFS vs <code>visited</code> BFS</td><td class="num">22</td><td class="num">5.43 ms (O(2ⁿ))</td><td class="num">0.004 ms (O(n))</td><td class="num"><strong>1325.2x</strong></td></tr>
+              <tr><td><code>ALG-006</code></td><td>Uncached <code>fib</code> vs <code>@cache</code></td><td class="num">24</td><td class="num">9.86 ms (O(2ⁿ))</td><td class="num">0.008 ms (O(n))</td><td class="num"><strong>1217.3x</strong></td></tr>
+              <tr><td><code>ALG-007</code></td><td>Full <code>sorted()[:5]</code> vs <code>heapq.nlargest</code></td><td class="num">80,000</td><td class="num">4.66 ms (O(n log n))</td><td class="num">1.34 ms (O(n log k))</td><td class="num"><strong>3.5x</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="rules">
+        <h2>AST rules <code>ALG-001</code> .. <code>ALG-007</code></h2>
+        <p class="meta">Machine-readable spec: <a href="https://github.com/tbpfs/algo-complexity-guard/blob/main/specs/rules.json"><code>specs/rules.json</code></a> · Inline suppression: <code># algo-guard: ignore ALG-004</code></p>
+        <ul>
+          <li><strong><code>ALG-001</code> Head Insertion / Quadratic Re-Concatenation</strong> — Switch <code>list.insert(0, x)</code> or <code>xs = xs + [x]</code> to <code>deque.appendleft()</code> or <code>+=</code>. (<a href="https://ai-purplemaple.com/learn/en/ch01.html">Ch.01 Arrays &amp; Lists</a>)</li>
+          <li><strong><code>ALG-002</code> FIFO <code>list.pop(0)</code> in Loop</strong> — Replace queue shifting with <code>collections.deque.popleft()</code>. (<a href="https://ai-purplemaple.com/learn/en/ch02.html">Ch.02 Stacks &amp; Queues</a>)</li>
+          <li><strong><code>ALG-003</code> Loop-Invariant Sort or Compile</strong> — Hoist invariant <code>sorted()</code>, <code>.sort()</code>, and <code>re.compile()</code> outside loops. (<a href="https://ai-purplemaple.com/learn/en/ch03.html">Ch.03 Search &amp; Sort</a>)</li>
+          <li><strong><code>ALG-004</code> Linear Scan in Loop</strong> — Materialize a <code>set</code> or <code>dict</code> outside loops instead of scanning lists with <code>in</code> / <code>.index()</code> / <code>.remove()</code>. (<a href="https://ai-purplemaple.com/learn/en/ch04.html">Ch.04 Hash Tables &amp; BST</a>)</li>
+          <li><strong><code>ALG-005</code> Unguarded Graph Recursion</strong> — Track <code>visited</code> nodes to stop cycles or exponential DAG re-walks. (<a href="https://ai-purplemaple.com/learn/en/ch05.html">Ch.05 Graph Traversal &amp; OOP</a>)</li>
+          <li><strong><code>ALG-006</code> Uncached Multi-Branch Recursion</strong> — Add <code>@functools.cache</code> or bottom-up DP when 2+ shifted recursive calls overlap. (<a href="https://ai-purplemaple.com/learn/en/ch06.html">Ch.06 Dynamic Programming</a>)</li>
+          <li><strong><code>ALG-007</code> Full Sort for Top-K Slice</strong> — Replace <code>sorted(...)[:k]</code> with <code>heapq.nsmallest</code> / <code>heapq.nlargest</code>. (<a href="https://ai-purplemaple.com/learn/en/ch07.html">Ch.07 Heaps &amp; Top-K</a>)</li>
+        </ul>
+      </section>
+
+      <section id="architecture">
+        <h2>Static AST &amp; scaling verification pipeline</h2>
+        <figure>
+          <img class="fixture" src="images/architecture.svg" width="960" height="440" loading="lazy" decoding="async" alt="Architecture diagram of static Python AST complexity analysis, Big-O benchmarker, and Purple Maple Press educational bridge">
+          <figcaption>Connects deterministic static AST findings with empirical scaling confirmation and interactive chapter proofs.</figcaption>
+        </figure>
+      </section>
+
+      <section id="mcp">
+        <h2>5 safe Stdio MCP tools (no arbitrary code execution)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Purpose</th>
+                <th>Security Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>algo_scan_code</code></td><td>Static AST scan of Python snippet</td><td>512 KiB source cap, zero execution</td></tr>
+              <tr><td><code>algo_scan_path</code></td><td>Static AST scan of repo file or dir</td><td>Sandboxed to <code>ALGO_GUARD_ALLOWED_ROOT</code>; symlinks blocked</td></tr>
+              <tr><td><code>algo_list_rules</code></td><td>Return <code>ALG-001</code>..<code>ALG-007</code> catalog &amp; links</td><td>Read-only</td></tr>
+              <tr><td><code>algo_benchmark_builtin</code></td><td>Run calibrated naive vs optimized suite</td><td>Repeats clamped <code>1..20</code></td></tr>
+              <tr><td><code>algo_fit_curve</code></td><td>Language-agnostic <code>T(2n)/T(n)</code> curve fitter</td><td>Pure math only</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>
+  <strong>algo-complexity-guard</strong>
+  <span>Independent MIT project by <a href="https://ai-purplemaple.com/learn/en/">Purple Maple Press</a> · <a href="https://ai-purplemaple.com/">Purple Maple</a>.</span>
+  <a href="https://github.com/tbpfs/algo-complexity-guard/releases">Releases</a>
+  <a href="https://github.com/tbpfs/algo-complexity-guard/issues">Issues</a>
+  <a href="https://ai-purplemaple.com/learn/en/guides/ai-coding-algorithm-traps.html">Algorithm Traps Guide</a>
+</footer>
+<script defer src="site.js?v=1"></script>
+</body>
+</html>
